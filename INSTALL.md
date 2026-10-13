@@ -123,7 +123,7 @@ trizen -S nscde-git
 ``` sh
 sudo apt update
 sudo apt dist-upgrade
-sudo apt install -y ksh xutils/x11-utils xdotool imagemagick \
+sudo apt install -y ksh x11-utils xdotool imagemagick \
     xscreensaver x11-xserver-utils python3-yaml python3-pyqt5 \
     qt5ct qt5-style-plugins stalonetray xterm python3 \
     python3-xdg libstroke0 xsettingsd fvwm fvwm-icons \
@@ -131,6 +131,9 @@ sudo apt install -y ksh xutils/x11-utils xdotool imagemagick \
     libxext-dev libxpm-dev gettext build-essential xinit \
     fonts-dejavu-core
 ```
+
+Note that on Debian releases prior to Buster, the `x11-utils` package is named
+`xutils/x11-utils`.
 
 - Fedora / RHEL / CentOS / RockyLinux / openEuler
 ``` sh
@@ -148,6 +151,14 @@ pkg install wget ksh93 xorg ImageMagick7 xscreensaver \
     py39-yaml py39-qt5 qt5ct qt5-style-plugins 
     stalonetray xterm python3 py39-xdg libstroke xsettingsd \ 
     fvwm3 p5-File-MimeInfo gettext gkrellm2 rofi
+```
+
+- OpenBSD
+
+```sh
+doas pkg_add ksh93 gmake gettext-tools xscreensaver xsettingsd xclip \
+     automake autoconf fvwm3 py3-qt5 py3-yaml py3-psutil ImageMagick \
+     xdotool dunst stalonetray qt5styleplugins sudo gsed git
 ```
 
 - Gentoo/ Funtoo / Calculate/ Sabayon/ Redcore
@@ -213,8 +224,9 @@ xbps-install -Sy xorg xdotool ImageMagick xscreensaver \
     python3-yaml python3-PyQt5 qt5ct qt5-styleplugins \ 
     stalonetray xterm python3 python3-xdg xsettingsd \
     fvwm3 perl-File-MimeInfo gkrellm rofi xclip
+
 cd ~
-git clone --depth 1 https://github.com/att/ast.git
+git clone --depth 1 https://github.com/att/ast.git && cd ast
 ./bin/package make
 sudo ./bin/package install
 
@@ -222,9 +234,11 @@ cd ~
 wget http://ftp.udc.es/debian/pool/main/libs/libstroke/libstroke_0.5.1.orig.tar.gz
 tar -zxvf libstroke_0.5.1.orig.tar.gz
 cd libstroke-0.5.1
+
 ./configure
 make
 sudo make install
+=======
 ```
 
 - SparkyLinux
@@ -244,7 +258,7 @@ used. Present installation is very simple:
 umask 0022
 cd /tmp
 
-# Thein either:
+# Then either:
 wget https://github.com/NsCDE/NsCDE/archive/<version>.tar.gz
 tar xpzf <version>.tar.gz
 cd NsCDE-<version>
@@ -315,8 +329,12 @@ generated in the `~/.NsCDE/icons/NsCDE directory`.
 
 After Color Style Manager's OK button is pressed, theme will be regenerated. 
 `Gtk` and `Qt` themes will be regenerated only if their checkboxes in Color 
-Style Manager are checked in. Setup script after the finish will ask user to 
-press `RETURN` to exit. This is for user's convenience to read output of the 
+Style Manager are checked in. When these checkboxes are selected, their related
+files into the above list will be overwritten and a backup of these files will
+be made with a name similar to 
+~/gtk+qt-dot-files-before-nscde-changes-20-09-2024_02-41-20.tar
+Setup script after the finish will ask user to press `RETURN` to exit.
+This is for user's convenience to read output of the 
 setup for informative and/or diagnostic reasons. It is advised after this setup 
 to open `$FVWM_USERDIR/NsCDE.conf` and set up InfoStoreAdd internal `FVWM` 
 variables for `terminal`, `filemgr` and `xeditor` to user's favorite programs for 
